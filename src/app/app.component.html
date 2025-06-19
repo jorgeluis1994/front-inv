@@ -1,0 +1,15 @@
+<mat-sidenav-container class="example-container" autosize>
+
+  <mat-sidenav mode="side" opened class="example-sidenav">
+    <mat-nav-list>
+      <a mat-list-item routerLink="/home" routerLinkActive="active-link">Inicio</a>
+      <a mat-list-item routerLink="/products" routerLinkActive="active-link">Productos</a>
+      <a mat-list-item routerLink="/transactions" routerLinkActive="active-link">Transacciones</a>
+    </mat-nav-list>
+  </mat-sidenav>
+
+  <mat-sidenav-content>
+    <router-outlet></router-outlet>
+  </mat-sidenav-content>
+
+</mat-sidenav-container>

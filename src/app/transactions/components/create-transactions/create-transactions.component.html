@@ -1,0 +1,110 @@
+<form [formGroup]="transactionForm" (ngSubmit)="onSubmit()">
+  <mat-dialog-content>
+    <!-- Campo Fecha -->
+    <mat-form-field appearance="fill">
+      <mat-label>Fecha</mat-label>
+      <input
+        matInput
+        [matDatepicker]="picker"
+        formControlName="date"
+        required
+      />
+      <mat-datepicker #picker></mat-datepicker>
+      <mat-error *ngIf="transactionForm.controls['date']?.hasError('required')">
+        La fecha es requerida
+      </mat-error>
+    </mat-form-field>
+
+    <!-- Campo Tipo -->
+    <mat-form-field appearance="fill">
+      <mat-label>Tipo</mat-label>
+      <mat-select formControlName="type" required>
+        <mat-option [value]="1">Compra</mat-option>
+        <mat-option [value]="2">Venta</mat-option>
+      </mat-select>
+      <mat-error *ngIf="transactionForm.controls['type']?.hasError('required')">
+        El tipo es requerido
+      </mat-error>
+    </mat-form-field>
+
+    <!-- Campo Producto -->
+    <mat-form-field appearance="fill">
+      <mat-label>Producto</mat-label>
+      <mat-select formControlName="productId" (selectionChange)="updateUnitPrice($event.value)" required>
+        <mat-option *ngFor="let producto of productos" [value]="producto.id">
+          {{ producto.name }}
+        </mat-option>
+      </mat-select>
+      <mat-error *ngIf="transactionForm.controls['productId']?.hasError('required')">
+        El producto es requerido
+      </mat-error>
+    </mat-form-field>
+
+    <!-- Campo Cantidad -->
+    <mat-form-field appearance="fill">
+      <mat-label>Cantidad</mat-label>
+      <input
+        matInput
+        type="number"
+        formControlName="quantity"
+        (input)="updateTotalPrice()"
+        required
+        min="1"
+      />
+      <mat-error *ngIf="transactionForm.controls['quantity']?.hasError('required')">
+        La cantidad es requerida
+      </mat-error>
+      <mat-error *ngIf="transactionForm.controls['quantity']?.hasError('min')">
+        La cantidad debe ser al menos 1
+      </mat-error>
+    </mat-form-field>
+
+    <!-- Campo Precio Unitario -->
+    <mat-form-field appearance="fill">
+      <mat-label>Precio Unitario</mat-label>
+      <input
+        matInput
+        formControlName="unitPrice"
+        type="number"
+        readonly
+        required
+      />
+      <mat-error *ngIf="transactionForm.controls['unitPrice']?.hasError('required')">
+        El precio unitario es requerido
+      </mat-error>
+    </mat-form-field>
+
+    <!-- Campo Precio Total -->
+    <mat-form-field appearance="fill">
+      <mat-label>Precio Total</mat-label>
+      <input
+        matInput
+        formControlName="totalPrice"
+        type="number"
+        readonly
+        required
+      />
+      <mat-error *ngIf="transactionForm.controls['totalPrice']?.hasError('required')">
+        El precio total es requerido
+      </mat-error>
+    </mat-form-field>
+
+    <!-- Campo Detalle -->
+    <mat-form-field appearance="fill">
+      <mat-label>Detalle</mat-label>
+      <input matInput formControlName="detail" required />
+      <mat-error *ngIf="transactionForm.controls['detail']?.hasError('required')">
+        El detalle es requerido
+      </mat-error>
+    </mat-form-field>
+  </mat-dialog-content>
+
+  <mat-dialog-actions>
+    <button mat-button (click)="onNoClick()">
+      <mat-icon>cancel</mat-icon> Cancelar
+    </button>
+    <button mat-button color="primary" type="submit" [disabled]="transactionForm.invalid">
+      <mat-icon>check</mat-icon> Crear
+    </button>
+  </mat-dialog-actions>
+</form>

@@ -1,0 +1,11 @@
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5px;
+}
+
+.dialog-title {
+  text-align: center;
+  font-size: 1.2rem;
+  margin-bottom: 12px;
+}

@@ -1,0 +1,12 @@
+.example-container {
+  height: 100vh;
+}
+
+.example-sidenav {
+  width: 200px;
+}
+
+.active-link {
+  font-weight: bold;
+  color: #1976d2;
+}
