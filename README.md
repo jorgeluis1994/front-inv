@@ -39,14 +39,18 @@ Levantar el frontend:
 
 En la carpeta del proyecto Angular, ejecuta:
 ng serve
-![trans](https://github.com/user-attachments/assets/3ee6bf6a-0309-43c7-bad4-3c35aa210603)
-
-![product](https://github.com/user-attachments/assets/07d97b64-1712-4bb9-a85d-23b7bdd512a1)
-
-![modal](https://github.com/user-attachments/assets/cc29d273-1a27-46a2-9a8f-1906d75fc25d)
 
 
-![Screenshot 2025-03-10 232532](https://github.com/user-attachments/assets/3500a5ac-2b93-4a80-9ec8-74253c628b24)
+![image](https://github.com/user-attachments/assets/02cdee7d-9b55-44e6-b4a5-d4a12294f07b)
+![image](https://github.com/user-attachments/assets/1226a908-214d-4b80-979f-05b65e02bf7d)
+
+![image](https://github.com/user-attachments/assets/35e037d4-ef4b-427f-a4de-ac60c8ea1f54)
+
+
+![image](https://github.com/user-attachments/assets/3e03d345-0cfe-4e47-9092-f07dbf845a9d)
+
+
+
 
 
 ## Building
